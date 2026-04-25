@@ -1,0 +1,11 @@
+at 0 active set a 1
+at 0 active set b 0
+at 0 active set sel 0
+at 0 postponed display "t={time} sel={sel} a={a} b={b} y={y}"
+expect 0 observed y 0
+
+at 1 active set sel 1
+at 1 postponed display "t={time} sel={sel} a={a} b={b} y={y}"
+expect 1 observed y 1
+
+run 1

@@ -1,0 +1,25 @@
+# x4svsim MVP script: 4-state values plus SV-like scheduler regions.
+signal clk 0
+signal rst x
+signal data 4'bzzzz
+signal enable 1
+
+comb data_seen = and enable data
+comb rst_n = not rst
+
+at 0 active display "boot time={time} region={region} rst={rst} data={data}"
+at 2 active set rst 1
+at 5 nba set rst 0
+at 5 observed display "after nba rst={rst} rst_n={rst_n}"
+at 8 active set data 4'b10xz
+at 8 postponed display "postponed data={data} data_seen={data_seen}"
+
+tick clk 10 10 3
+
+expect 5 observed rst 0
+expect 5 observed rst_n 1
+expect 8 postponed data 10xz
+expect 8 postponed data_seen 10xx
+expect 20 observed clk 1
+
+run 40

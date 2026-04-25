@@ -1,0 +1,24 @@
+# Minimal sequential RTL example.
+signal clk 0
+signal d x
+signal q x
+signal q_n x
+
+dff q = d on posedge clk
+comb q_n = not q
+
+at 0 observed display "t={time} clk={clk} d={d} q={q} q_n={q_n}"
+at 1 active set d 1
+at 2 active set clk 1
+at 2 observed display "t={time} clk={clk} d={d} q={q} q_n={q_n}"
+at 3 active set d 0
+at 4 active set clk 0
+at 5 active set clk 1
+at 5 observed display "t={time} clk={clk} d={d} q={q} q_n={q_n}"
+
+expect 2 observed q 1
+expect 2 observed q_n 0
+expect 5 observed q 0
+expect 5 observed q_n 1
+
+run 5

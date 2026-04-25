@@ -1,0 +1,19 @@
+# Minimal RTL network example.
+signal a 1
+signal b x
+
+comb y = and a b
+comb z = xor y a
+comb n = not z
+
+at 0 observed display "t={time} a={a} b={b} y={y} z={z} n={n}"
+at 5 active set b 1
+at 5 observed display "t={time} a={a} b={b} y={y} z={z} n={n}"
+
+expect 0 observed y x
+expect 0 observed z x
+expect 5 observed y 1
+expect 5 observed z 0
+expect 5 observed n 1
+
+run 5
